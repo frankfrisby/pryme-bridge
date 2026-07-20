@@ -1,0 +1,30 @@
+{
+  "name": "pryme-bridge",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Local companion service that lets the Pryme web app drive Claude Code and OpenAI Codex on your own machine.",
+  "bin": "src/index.js",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "build": "node build.js",
+    "build:win": "node build.js --targets node18-win-x64",
+    "build:mac": "node build.js --targets node18-macos-x64,node18-macos-arm64",
+    "build:linux": "node build.js --targets node18-linux-x64"
+  },
+  "dependencies": {
+    "ws": "^8.18.0"
+  },
+  "devDependencies": {
+    "pkg": "^5.8.1"
+  },
+  "pkg": {
+    "targets": [
+      "node18-win-x64",
+      "node18-macos-x64",
+      "node18-macos-arm64",
+      "node18-linux-x64"
+    ],
+    "outputPath": "dist"
+  }
+}
